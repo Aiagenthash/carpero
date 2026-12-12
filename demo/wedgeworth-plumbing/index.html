@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Wedgeworth Plumbing — family-owned plumbing in Houston, Texas since 1978. Residential and commercial plumbing, repipes, tankless water heaters, and filtration." />
+    <link rel="icon" href="data:," />
+    <title>Wedgeworth Plumbing — Houston, TX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7f9;
+        --surface: #ffffff;
+        --surface-2: #eaf1f5;
+        --ink: #102a3a;
+        --ink-2: #3d5a6d;
+        --muted: #607b8d;
+        --line: #d7e3ea;
+        --navy: #0d2f45;
+        --navy-2: #123d59;
+        --teal: #0e7c86;
+        --teal-dark: #0a5f67;
+        --copper: #c96a2b;
+        --copper-dark: #a8551f;
+        --gold: #e8a33d;
+        --good-bg: #e6f4f1;
+        --radius: 18px;
+        --shadow: 0 18px 45px rgba(13, 47, 69, 0.12);
+        --max: 1180px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1c29;
+          --surface: #102b3d;
+          --surface-2: #16364d;
+          --ink: #eef6fa;
+          --ink-2: #c3d7e3;
+          --muted: #93aec0;
+          --line: #23465e;
+          --navy: #081826;
+          --navy-2: #0d2f45;
+          --teal: #2bb3bf;
+          --teal-dark: #57c8d1;
+          --copper: #e07f3e;
+          --copper-dark: #eda06a;
+          --good-bg: #123a38;
+          --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--teal-dark); }
+      a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+      @media (max-width: 560px) { .wrap { width: calc(100% - 32px); } }
+
+      /* Header */
+      .site-header {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 20px; min-height: 68px; padding-block: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+      .brand-mark {
+        width: 42px; height: 42px; flex: none; border-radius: 12px;
+        background: var(--navy); display: grid; place-items: center;
+      }
+      .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.1; }
+      .brand-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+      .main-nav { display: flex; align-items: center; gap: 6px; }
+      .main-nav a {
+        color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        padding: 10px 12px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center;
+      }
+      .main-nav a:hover { background: var(--surface-2); color: var(--ink); }
+      .main-nav a.btn-call { color: #fff; white-space: nowrap; }
+      .main-nav a.btn-call:hover { background: var(--copper-dark); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .main-nav a.btn-call, .main-nav a.btn-call:hover { color: #2a1503; }
+      }
+      @media (max-width: 560px) {
+        .header-inner { gap: 10px; }
+        .brand { gap: 9px; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+        .brand-name { font-size: 0.94rem; }
+        .main-nav a.btn-call { padding: 10px 13px; font-size: 0.9rem; }
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        min-height: 52px; padding: 13px 24px; border-radius: 13px;
+        font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none;
+        border: 1px solid transparent; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
+        text-align: center;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-call { background: var(--copper); color: #fff; }
+      .btn-call:hover { background: var(--copper-dark); }
+      .btn-primary { background: var(--teal); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #06222b; } .btn-call { color: #2a1503; } }
+      .btn-primary:hover { background: var(--teal-dark); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { background: var(--surface-2); }
+      .btn-small { min-height: 46px; padding: 10px 18px; font-size: 0.95rem; }
+      @media (max-width: 820px) { .main-nav .nav-link { display: none; } }
+
+      /* Hero */
+      .hero { background: var(--navy); color: #eef6fa; overflow: hidden; position: relative; }
+      .hero::after {
+        content: ""; position: absolute; inset: auto -180px -260px auto;
+        width: 560px; height: 560px; border-radius: 50%;
+        border: 70px solid rgba(43, 179, 191, 0.10); pointer-events: none;
+      }
+      .hero-inner {
+        display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 56px;
+        padding-block: 72px 76px; position: relative; z-index: 1; align-items: center;
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+        color: #cfe6ef; font-weight: 600; font-size: 0.88rem;
+        padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
+      }
+      .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+      h1 {
+        font-size: clamp(2.35rem, 5.2vw, 3.9rem); line-height: 1.04;
+        letter-spacing: -0.032em; font-weight: 900; margin: 0 0 20px; text-wrap: balance;
+      }
+      h1 .accent { color: #57c8d1; }
+      .hero-lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: #c3d7e3; margin: 0 0 32px; max-width: 34rem; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+      .hero .btn-ghost { color: #eef6fa; border-color: rgba(255,255,255,0.35); }
+      .hero .btn-ghost:hover { background: rgba(255,255,255,0.10); }
+      .trust-row {
+        display: flex; flex-wrap: wrap; gap: 14px 34px;
+        border-top: 1px solid rgba(255,255,255,0.16); padding-top: 24px;
+      }
+      .trust-item { display: flex; align-items: center; gap: 11px; }
+      .stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; line-height: 1; }
+      .trust-item strong { display: block; font-size: 1rem; line-height: 1.25; }
+      .trust-item span { display: block; font-size: 0.85rem; color: #9fbccc; }
+      .trust-icon {
+        width: 40px; height: 40px; flex: none; border-radius: 11px;
+        background: rgba(255,255,255,0.09); display: grid; place-items: center; color: #57c8d1;
+      }
+
+      /* Hero quick-start card */
+      .quick-card {
+        background: var(--surface); color: var(--ink); border-radius: 22px;
+        padding: 28px; box-shadow: var(--shadow);
+      }
+      .quick-card h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 6px; }
+      .quick-card p { color: var(--muted); margin: 0 0 20px; font-size: 0.96rem; }
+      .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+      .chip {
+        font: inherit; font-weight: 600; font-size: 0.94rem; text-align: left;
+        background: var(--surface-2); color: var(--ink); border: 1.5px solid transparent;
+        border-radius: 13px; padding: 14px; min-height: 56px; cursor: pointer;
+        display: flex; align-items: center; gap: 10px; transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .chip:hover { border-color: var(--teal); }
+      .chip[aria-pressed="true"] { border-color: var(--teal); background: var(--good-bg); }
+      .chip svg { flex: none; color: var(--teal-dark); }
+      .chip-wide { grid-column: 1 / -1; }
+      .quick-card .btn { width: 100%; }
+      .quick-note { text-align: center; font-size: 0.87rem; color: var(--muted); margin: 16px 0 0; line-height: 1.5; }
+      .quick-note a { font-weight: 700; text-decoration: none; }
+
+      /* Sections */
+      section { padding-block: 76px; }
+      section[id] { scroll-margin-top: 76px; }
+      .section-head { max-width: 42rem; margin-bottom: 44px; }
+      .section-label { color: var(--teal-dark); font-weight: 700; font-size: 0.92rem; margin: 0 0 10px; }
+      h2.section-title {
+        font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.12;
+        letter-spacing: -0.028em; font-weight: 850; margin: 0 0 14px; text-wrap: balance;
+      }
+      .section-head p { color: var(--ink-2); font-size: 1.06rem; margin: 0; }
+
+      /* Services as rows */
+      .service-list { border-top: 1px solid var(--line); }
+      .service-row {
+        display: grid; grid-template-columns: 56px 1fr auto; gap: 22px; align-items: center;
+        padding: 28px 8px; border-bottom: 1px solid var(--line);
+      }
+      .service-icon {
+        width: 56px; height: 56px; border-radius: 16px; background: var(--surface);
+        border: 1px solid var(--line); display: grid; place-items: center; color: var(--teal-dark);
+      }
+      .service-row h3 { font-size: 1.22rem; letter-spacing: -0.018em; margin: 0 0 5px; }
+      .service-row p { color: var(--ink-2); margin: 0; max-width: 44rem; }
+      .service-link {
+        font-weight: 700; text-decoration: none; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 4px;
+      }
+      .service-link:hover { text-decoration: underline; }
+
+      /* Why us */
+      .why { background: var(--surface); border-block: 1px solid var(--line); }
+      .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+      .why-copy p { color: var(--ink-2); font-size: 1.06rem; margin: 0 0 18px; }
+      .why-copy p strong { color: var(--ink); }
+      .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .stat {
+        background: var(--surface-2); border-radius: var(--radius); padding: 26px 24px;
+      }
+      .stat-wide { grid-column: 1 / -1; background: var(--navy); color: #eef6fa; }
+      .stat-value { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+      .stat-wide .stat-value { color: var(--gold); }
+      .stat-label { font-weight: 600; color: var(--ink-2); font-size: 0.96rem; }
+      .stat-wide .stat-label { color: #c3d7e3; }
+      .stat .stars { margin-bottom: 10px; display: block; }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+      .step-num {
+        width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff;
+        font-weight: 800; display: grid; place-items: center; margin-bottom: 16px;
+      }
+      @media (prefers-color-scheme: dark) { .step-num { color: #06222b; } }
+      .step h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -0.015em; }
+      .step p { margin: 0; color: var(--ink-2); }
+
+      /* Quote form */
+      .quote { background: var(--navy); color: #eef6fa; }
+      .quote-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
+      .quote .section-label { color: #57c8d1; }
+      .quote .section-head { margin-bottom: 28px; }
+      .quote .section-head p { color: #c3d7e3; }
+      .quote-contact { display: grid; gap: 14px; }
+      .quote-contact a {
+        display: flex; align-items: center; gap: 14px; text-decoration: none; color: #eef6fa;
+        background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 15px; padding: 16px 18px; min-height: 64px; font-weight: 700;
+      }
+      .quote-contact a:hover { background: rgba(255,255,255,0.12); }
+      .quote-contact small { display: block; font-weight: 500; color: #9fbccc; font-size: 0.84rem; }
+      .quote-contact svg { color: #57c8d1; flex: none; }
+      .form-card { background: var(--surface); color: var(--ink); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); }
+      .form-card h3 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0 0 6px; }
+      .form-card > p { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .field { display: grid; gap: 7px; }
+      .field-wide { grid-column: 1 / -1; }
+      label { font-weight: 700; font-size: 0.92rem; }
+      label .optional { color: var(--muted); font-weight: 500; }
+      input, select, textarea {
+        font: inherit; color: var(--ink); background: var(--surface);
+        border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 13px 14px; min-height: 52px; width: 100%;
+      }
+      textarea { min-height: 104px; resize: vertical; }
+      input::placeholder, textarea::placeholder { color: var(--muted); }
+      input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 25%, transparent); }
+      fieldset { border: 0; margin: 0; padding: 0; }
+      legend { font-weight: 700; font-size: 0.92rem; margin-bottom: 9px; padding: 0; }
+      .radio-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .radio-pill {
+        display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 11px 18px; min-height: 48px;
+        font-weight: 600; font-size: 0.95rem;
+      }
+      .radio-pill input { width: 18px; height: 18px; min-height: 0; accent-color: var(--teal); margin: 0; }
+      .radio-pill:has(input:checked) { border-color: var(--teal); background: var(--good-bg); }
+      .form-card .btn { width: 100%; margin-top: 22px; }
+      .demo-note { font-size: 0.86rem; color: var(--muted); text-align: center; margin: 14px 0 0; }
+      .form-result {
+        display: none; margin-top: 22px; background: var(--good-bg);
+        border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+        border-radius: 15px; padding: 20px;
+      }
+      .form-result.show { display: block; }
+      .form-result h4 { margin: 0 0 8px; font-size: 1.05rem; }
+      .form-result p { margin: 0 0 16px; color: var(--ink-2); font-size: 0.95rem; }
+      .result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .result-actions .btn { width: auto; margin-top: 0; flex: 1 1 180px; }
+      .field-error { color: #b3372a; font-size: 0.87rem; font-weight: 600; display: none; }
+      @media (prefers-color-scheme: dark) { .field-error { color: #ff9d8f; } }
+      .field-error.show { display: block; }
+
+      /* Contact */
+      .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+      .contact-card .trust-icon { background: var(--surface-2); color: var(--teal-dark); margin-bottom: 16px; }
+      .contact-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+      .contact-card p { margin: 0; color: var(--ink-2); }
+      .contact-card a { font-weight: 700; text-decoration: none; overflow-wrap: anywhere; display: inline-block; padding-block: 4px; }
+      .contact-card a:hover { text-decoration: underline; }
+
+      /* Footer */
+      footer { background: var(--navy); color: #9fbccc; padding-block: 44px calc(44px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .footer-inner { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: start; }
+      footer .brand-name { color: #eef6fa; }
+      footer a { color: #cfe6ef; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+      .footer-links a { text-decoration: none; font-weight: 600; padding-block: 8px; display: inline-block; }
+      .footer-links a:hover { text-decoration: underline; }
+      .demo-label {
+        margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+        font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between;
+      }
+
+      /* Sticky mobile bar */
+      .mobile-bar { display: none; }
+      @media (max-width: 720px) {
+        .hero-inner { grid-template-columns: 1fr; gap: 40px; padding-block: 48px 56px; }
+        section { padding-block: 56px; }
+        .why-grid, .quote-grid { grid-template-columns: 1fr; gap: 40px; }
+        .steps, .contact-grid { grid-template-columns: 1fr; }
+        .service-row { grid-template-columns: 48px 1fr; gap: 16px; padding: 24px 2px; }
+        .service-icon { width: 48px; height: 48px; border-radius: 13px; }
+        .service-link { grid-column: 2; }
+        .form-grid { grid-template-columns: 1fr; }
+        .form-card, .quick-card { padding: 24px 20px; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        body { padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .mobile-bar {
+          display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+          background: color-mix(in srgb, var(--surface) 94%, transparent);
+          backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+          padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .mobile-bar .btn { flex: 1; min-height: 54px; }
+      }
+      @media (max-width: 420px) {
+        .chip-grid { grid-template-columns: 1fr; }
+        .stat-grid { grid-template-columns: 1fr; }
+        .brand-sub { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Wedgeworth Plumbing — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#57c8d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.8 3.4 5 6.3 5 9a5 5 0 1 1-10 0c0-2.7 2.2-5.6 5-9Z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">Wedgeworth Plumbing</span>
+            <span class="brand-sub">Houston, Texas · Since 1978</span>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#why-us">Why us</a>
+          <a class="nav-link" href="#contact">Contact</a>
+          <a class="btn btn-call btn-small" href="tel:+18328675309">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+            (832) 867-5309
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-inner">
+          <div>
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Family-owned in Houston since 1978</span>
+            <h1>Reliable plumbing for Houston <span class="accent">homes and businesses.</span></h1>
+            <p class="hero-lede">
+              Wedgeworth Plumbing handles residential and commercial plumbing, repipes,
+              tankless water heaters, and filtration — the work Houston has trusted
+              our family with since 1978.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-call" href="tel:+18328675309">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+                Call (832) 867-5309
+              </a>
+              <a class="btn btn-ghost" href="#quote">Request a quote</a>
+            </div>
+            <div class="trust-row">
+              <div class="trust-item">
+                <div>
+                  <span class="stars" aria-hidden="true">★★★★★</span>
+                  <strong>4.9 out of 5</strong>
+                  <span>637 Google reviews</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+                </span>
+                <div><strong>Family-owned</strong><span>Serving Houston since 1978</span></div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>
+                </span>
+                <div><strong>Residential &amp; commercial</strong><span>Repipes, tankless, filtration</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-card">
+            <h2>What do you need help with?</h2>
+            <p>Pick a service and we&rsquo;ll start your quote request with it already filled in.</p>
+            <div class="chip-grid" id="chip-grid">
+              <button type="button" class="chip" data-service="Residential plumbing" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                Residential
+              </button>
+              <button type="button" class="chip" data-service="Commercial plumbing" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h0m0 4h0m0 4h0"/></svg>
+                Commercial
+              </button>
+              <button type="button" class="chip" data-service="Repipe" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9a4 4 0 0 1 4 4v2"/><path d="M4 12h6a4 4 0 0 1 4 4v3"/><path d="M4 2.5v5M2 5h4"/><path d="M17 8.5v5M14.5 11h5"/><path d="M14 16.5v5M11.5 19h5"/></svg>
+                Repipe
+              </button>
+              <button type="button" class="chip" data-service="Tankless water heater" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7.5c1.4 1.7 2.4 3 2.4 4.3a2.4 2.4 0 1 1-4.8 0C9.6 10.5 10.6 9.2 12 7.5Z"/></svg>
+                Tankless heater
+              </button>
+              <button type="button" class="chip chip-wide" data-service="Water filtration" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c2.8 3.4 5 6.3 5 9a5 5 0 1 1-10 0c0-2.7 2.2-5.6 5-9Z"/><path d="m9.3 13.2 1.9 1.9 3.5-3.7"/></svg>
+                Water filtration
+              </button>
+            </div>
+            <a class="btn btn-primary" href="#quote" id="quick-cta">Start my quote request</a>
+            <p class="quick-note">Prefer to talk? <a href="tel:+18328675309">Call (832) 867-5309</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">Our services</p>
+            <h2 class="section-title">Plumbing for the whole property, from pipes to purified water.</h2>
+            <p>One family-owned team for your home or business in Houston — whether it&rsquo;s a single repair or a full repipe.</p>
+          </div>
+          <div class="service-list">
+            <article class="service-row">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+              </span>
+              <div>
+                <h3>Residential plumbing</h3>
+                <p>Repairs, replacements, and installations for Houston homes — the everyday plumbing problems handled by a team that knows the city&rsquo;s houses.</p>
+              </div>
+              <a class="service-link" href="#quote" data-service-link="Residential plumbing">Request this service <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-row">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg>
+              </span>
+              <div>
+                <h3>Commercial plumbing</h3>
+                <p>Plumbing support for Houston businesses and commercial properties, planned around keeping your operation running.</p>
+              </div>
+              <a class="service-link" href="#quote" data-service-link="Commercial plumbing">Request this service <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-row">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a4 4 0 0 1 4 4v2"/><path d="M4 12h6a4 4 0 0 1 4 4v3"/><path d="M4 2.5v5M2 5h4"/><path d="M17 8.5v5M14.5 11h5"/><path d="M14 16.5v5M11.5 19h5"/></svg>
+              </span>
+              <div>
+                <h3>Repipes</h3>
+                <p>When aging pipes become a recurring problem, a full repipe replaces the system rather than patching it one leak at a time.</p>
+              </div>
+              <a class="service-link" href="#quote" data-service-link="Repipe">Request this service <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-row">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 7.5c1.4 1.7 2.4 3 2.4 4.3a2.4 2.4 0 1 1-4.8 0C9.6 10.5 10.6 9.2 12 7.5Z"/></svg>
+              </span>
+              <div>
+                <h3>Tankless water heaters</h3>
+                <p>Hot water on demand, without storing a tank of it. Ask us whether a tankless system fits your home or business.</p>
+              </div>
+              <a class="service-link" href="#quote" data-service-link="Tankless water heater">Request this service <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="service-row">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.8 3.4 5 6.3 5 9a5 5 0 1 1-10 0c0-2.7 2.2-5.6 5-9Z"/><path d="m9.3 13.2 1.9 1.9 3.5-3.7"/></svg>
+              </span>
+              <div>
+                <h3>Water filtration</h3>
+                <p>Filtration options for cleaner water at the tap, sized to your property and how you use it.</p>
+              </div>
+              <a class="service-link" href="#quote" data-service-link="Water filtration">Request this service <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why us -->
+      <section class="why" id="why-us">
+        <div class="wrap why-grid">
+          <div class="why-copy">
+            <p class="section-label">Why Wedgeworth</p>
+            <h2 class="section-title">A Houston family business since 1978.</h2>
+            <p>
+              Wedgeworth Plumbing has been <strong>family-owned since 1978</strong>. That kind of
+              staying power comes from doing the work right and standing behind it, job after job,
+              across Houston homes and businesses.
+            </p>
+            <p>
+              Customers rate us <strong>4.9 out of 5 across 637 Google reviews</strong> — a record built
+              over decades, not a single season. Whether you need a repair, a repipe, a tankless
+              water heater, or filtration, you&rsquo;re calling a name Houston already knows.
+            </p>
+            <a class="btn btn-primary" href="#quote">Request a quote</a>
+          </div>
+          <div class="stat-grid">
+            <div class="stat stat-wide">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <div class="stat-value">4.9 / 5</div>
+              <div class="stat-label">Average rating from 637 Google reviews</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">1978</div>
+              <div class="stat-label">Family-owned and serving Houston ever since</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">637</div>
+              <div class="stat-label">Google reviews from Houston customers</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">How it works</p>
+            <h2 class="section-title">Getting help is simple.</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <h3>Tell us what&rsquo;s happening</h3>
+              <p>Call us or send a quote request describing the problem or the project you have in mind.</p>
+            </div>
+            <div class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <h3>Talk through your options</h3>
+              <p>We&rsquo;ll discuss what the job involves and what it would take, so you can decide with a clear picture.</p>
+            </div>
+            <div class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <h3>Book the work</h3>
+              <p>Agree on the work and a time that suits you, and we&rsquo;ll take it from there.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <section class="quote" id="quote">
+        <div class="wrap quote-grid">
+          <div>
+            <div class="section-head">
+              <p class="section-label">Request a quote</p>
+              <h2 class="section-title">Tell us about the job.</h2>
+              <p>Fill in a few details and we&rsquo;ll have everything we need to talk through your options. Prefer a person? Call or email us directly.</p>
+            </div>
+            <div class="quote-contact">
+              <a href="tel:+18328675309">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+                <span><small>Call us</small>(832) 867-5309</span>
+              </a>
+              <a href="mailto:office@wedgeworthplumbing.com">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <span><small>Email us</small>office@wedgeworthplumbing.com</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="form-card" id="quote-form" novalidate>
+            <h3>Quote request</h3>
+            <p>A few details is all it takes to get started.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Smith" required />
+                <span class="field-error" id="err-name">Please add your name.</span>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(713) 555-0100" required />
+                <span class="field-error" id="err-phone">Please add a phone number we can reach you on.</span>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="optional">(optional)</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="f-service">Service needed</label>
+                <select id="f-service" name="service">
+                  <option value="">Choose a service…</option>
+                  <option>Residential plumbing</option>
+                  <option>Commercial plumbing</option>
+                  <option>Repipe</option>
+                  <option>Tankless water heater</option>
+                  <option>Water filtration</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <fieldset class="field field-wide">
+                <legend>Property type</legend>
+                <div class="radio-row">
+                  <label class="radio-pill"><input type="radio" name="property" value="Residential" checked /> Residential</label>
+                  <label class="radio-pill"><input type="radio" name="property" value="Commercial" /> Commercial</label>
+                </div>
+              </fieldset>
+              <div class="field field-wide">
+                <label for="f-details">What&rsquo;s going on?</label>
+                <textarea id="f-details" name="details" placeholder="Describe the problem or project — what you&rsquo;ve noticed, where it is, and anything you&rsquo;ve already tried."></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Prepare my request</button>
+            <p class="demo-note">Demo form — this preview doesn&rsquo;t send or save anything. You&rsquo;ll get a ready-to-send email and a call option instead.</p>
+
+            <div class="form-result" id="form-result" role="status" aria-live="polite">
+              <h4 id="result-title">Your request is ready</h4>
+              <p id="result-summary"></p>
+              <div class="result-actions">
+                <a class="btn btn-primary btn-small" id="result-email" href="mailto:office@wedgeworthplumbing.com">Email this request</a>
+                <a class="btn btn-ghost btn-small" href="tel:+18328675309">Call (832) 867-5309</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Wedgeworth Plumbing, Houston.</h2>
+            <p>Family-owned since 1978, serving residential and commercial customers across Houston, Texas.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <h3>Visit us</h3>
+              <p>9025 Ruland Rd, Unit #6B<br />Houston, TX 77055</p>
+            </div>
+            <div class="contact-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+              </span>
+              <h3>Call us</h3>
+              <p><a href="tel:+18328675309">(832) 867-5309</a><br />For quotes and plumbing help in Houston.</p>
+            </div>
+            <div class="contact-card">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </span>
+              <h3>Email us</h3>
+              <p><a href="mailto:office@wedgeworthplumbing.com">office@wedgeworthplumbing.com</a><br />Send the details of your job any time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-inner">
+          <div>
+            <div class="brand-name">Wedgeworth Plumbing</div>
+            <div>9025 Ruland Rd, Unit #6B, Houston, TX 77055</div>
+            <div><a href="tel:+18328675309">(832) 867-5309</a> · <a href="mailto:office@wedgeworthplumbing.com">office@wedgeworthplumbing.com</a></div>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#services">Services</a>
+            <a href="#why-us">Why us</a>
+            <a href="#quote">Request a quote</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="demo-label">
+          <span>Demo redesign preview — not the official site</span>
+          <span>Family-owned in Houston since 1978 · 4.9 from 637 Google reviews</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a class="btn btn-call" href="tel:+18328675309">Call now</a>
+      <a class="btn btn-primary" href="#quote">Get a quote</a>
+    </div>
+
+    <script>
+      (function () {
+        var serviceSelect = document.getElementById("f-service");
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-service]"));
+
+        function setService(value) {
+          if (!value) return;
+          serviceSelect.value = value;
+          chips.forEach(function (chip) {
+            chip.setAttribute("aria-pressed", chip.getAttribute("data-service") === value ? "true" : "false");
+          });
+          var cta = document.getElementById("quick-cta");
+          cta.textContent = "Request a quote: " + value.toLowerCase();
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            setService(chip.getAttribute("data-service"));
+          });
+        });
+
+        document.querySelectorAll("[data-service-link]").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setService(link.getAttribute("data-service-link"));
+          });
+        });
+
+        serviceSelect.addEventListener("change", function () {
+          chips.forEach(function (chip) {
+            chip.setAttribute("aria-pressed", chip.getAttribute("data-service") === serviceSelect.value ? "true" : "false");
+          });
+        });
+
+        var form = document.getElementById("quote-form");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var name = document.getElementById("f-name").value.trim();
+          var phone = document.getElementById("f-phone").value.trim();
+          var email = document.getElementById("f-email").value.trim();
+          var service = serviceSelect.value || "Plumbing help";
+          var propertyEl = form.querySelector('input[name="property"]:checked');
+          var property = propertyEl ? propertyEl.value : "Residential";
+          var details = document.getElementById("f-details").value.trim();
+
+          var nameErr = document.getElementById("err-name");
+          var phoneErr = document.getElementById("err-phone");
+          nameErr.classList.toggle("show", !name);
+          phoneErr.classList.toggle("show", !phone);
+          if (!name || !phone) {
+            (!name ? document.getElementById("f-name") : document.getElementById("f-phone")).focus();
+            return;
+          }
+
+          var subject = "Quote request: " + service + " (" + property + ")";
+          var lines = [
+            "Name: " + name,
+            "Phone: " + phone
+          ];
+          if (email) lines.push("Email: " + email);
+          lines.push("Service: " + service);
+          lines.push("Property type: " + property);
+          if (details) lines.push("", "Details:", details);
+          lines.push("", "Sent from the Wedgeworth Plumbing website preview.");
+
+          var mailto = "mailto:office@wedgeworthplumbing.com"
+            + "?subject=" + encodeURIComponent(subject)
+            + "&body=" + encodeURIComponent(lines.join("\n"));
+
+          document.getElementById("result-title").textContent = "Thanks, " + name.split(" ")[0] + " — your request is ready";
+          document.getElementById("result-summary").textContent =
+            service + " for a " + property.toLowerCase() + " property. "
+            + "This demo doesn't send anything on its own — tap below to email it to "
+            + "office@wedgeworthplumbing.com, or call (832) 867-5309 and we'll take it from there.";
+          document.getElementById("result-email").setAttribute("href", mailto);
+
+          var result = document.getElementById("form-result");
+          result.classList.add("show");
+          result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      })();
+    </script>
+  </body>
+</html>

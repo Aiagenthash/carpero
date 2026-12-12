@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cooper Plumbing — Houston, TX</title>
+<meta name="description" content="Cooper Plumbing in Houston, TX. Repipes, sewer replacement, water heaters and residential plumbing. Family-owned since 2012." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#102a3a; --ink-2:#33566b; --muted:#5b7484;
+    --bg:#eef3f5; --surface:#ffffff; --line:#d7e2e8;
+    --navy:#0c2436; --navy-2:#12344c;
+    --copper:#c75f24; --copper-dark:#a94e1b; --copper-soft:#fbeadd;
+    --water:#177e8c; --water-soft:#e0f0f2;
+    --gold:#e8a317;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(12,36,54,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8f1f5; --ink-2:#c3d5df; --muted:#93aeba;
+      --bg:#0a1a26; --surface:#102635; --line:#22404f;
+      --copper-soft:#3a2415; --water-soft:#12333a;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.6;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 0px);
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif; line-height:1.08; margin:0; letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  button,select,input,textarea{font:inherit}
+  button,[role="button"],select,summary{min-height:44px}
+  input:not([type="checkbox"],[type="radio"]){min-height:48px}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--navy) 96%, transparent);
+    color:#fff; border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .nav{display:flex; align-items:center; gap:18px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.12rem; line-height:1.1; padding:8px 0}
+  .brand small{display:block; font-family:"Public Sans",sans-serif; font-weight:500; font-size:.78rem; color:#a9c4d4; letter-spacing:.02em}
+  .brand-mark{flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:var(--copper); display:grid; place-items:center}
+  .nav-links{margin-left:auto; display:flex; align-items:center; gap:4px}
+  .nav-links a{text-decoration:none; color:#d7e6ee; font-weight:600; font-size:.95rem; padding:12px 12px; border-radius:10px}
+  .nav-links a:hover{color:#fff; background:rgba(255,255,255,.08)}
+  .nav-call{background:#fff; color:var(--navy) !important; }
+  .nav-call:hover{background:var(--copper-soft) !important; color:var(--navy) !important}
+
+  /* Hero */
+  .hero{background:linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 62%, #17455e 100%); color:#fff; overflow:hidden}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding-top:56px; padding-bottom:64px}
+  .pill{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); color:#dcecf3; border-radius:999px; padding:7px 14px; font-size:.88rem; font-weight:600}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:#4cc38a;flex:0 0 auto}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem); font-weight:800; margin:20px 0 18px}
+  .hero h1 .accent{color:#f0a56b}
+  .hero .lede{font-size:1.13rem; color:#c9dde8; max-width:34em}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 34px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:13px 24px; border-radius:14px; font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:background .15s ease, transform .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-copper{background:var(--copper); color:#fff}
+  .btn-copper:hover{background:var(--copper-dark)}
+  .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+  .btn-navy{background:var(--navy); color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .trust-row{display:flex; flex-wrap:wrap; gap:12px 34px; border-top:1px solid rgba(255,255,255,.16); padding-top:22px}
+  .trust-item{font-size:.95rem; color:#c9dde8}
+  .trust-item strong{display:block; color:#fff; font-size:1.12rem; font-family:"Bricolage Grotesque",sans-serif}
+  .stars{color:var(--gold); letter-spacing:2px; font-size:1rem}
+
+  /* Diagram */
+  .diagram-card{background:#f7fbfd; color:var(--navy); border-radius:22px; padding:22px 22px 16px; box-shadow:var(--shadow)}
+  .diagram-card h2{font-size:1.05rem; font-weight:700}
+  .diagram-card .hint{font-size:.9rem; color:#5b7484; margin:4px 0 6px}
+  .diagram{width:100%; height:auto; display:block}
+  .diagram .part{transition:opacity .2s ease}
+  .diagram[data-active] .part{opacity:.22}
+  .diagram[data-active="repipes"] .part-repipes,
+  .diagram[data-active="sewer"] .part-sewer,
+  .diagram[data-active="heaters"] .part-heaters,
+  .diagram[data-active="residential"] .part-residential{opacity:1}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .chip{border:1.5px solid #c9d9e2; background:#fff; color:var(--navy); border-radius:999px; padding:9px 15px; font-weight:600; font-size:.9rem; cursor:pointer; min-height:42px}
+  .chip:hover{border-color:var(--water)}
+  .chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+  .diagram-note{font-size:.92rem; color:#33566b; min-height:2.9em; margin-top:12px}
+
+  /* Sections */
+  section{padding:68px 0}
+  .section-head{max-width:44em; margin-bottom:36px}
+  .section-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem); font-weight:800; margin-bottom:12px}
+  .section-head p{color:var(--muted); font-size:1.05rem}
+  .kicker{font-weight:700; color:var(--copper); font-size:.95rem; margin-bottom:10px}
+
+  /* Services */
+  .service-list{border-top:1px solid var(--line)}
+  .service{display:grid; grid-template-columns:64px 1fr auto; gap:8px 22px; align-items:center; padding:28px 6px; border-bottom:1px solid var(--line)}
+  .service-num{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; color:var(--water)}
+  .service h3{font-size:1.35rem; font-weight:700; margin-bottom:6px}
+  .service p{color:var(--muted); max-width:38em}
+  .service-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); font-weight:700; font-size:.95rem; text-decoration:none; white-space:nowrap}
+  .service-link:hover{border-color:var(--copper); color:var(--copper-dark)}
+  @media (prefers-color-scheme: dark){ .service-link:hover{color:#f0a56b} }
+
+  /* Why us */
+  .why{background:var(--surface); border-block:1px solid var(--line)}
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start}
+  .rating-big{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+  .rating-big .num{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:4.4rem; line-height:1}
+  .rating-big .stars{font-size:1.3rem}
+  .why p.lead{color:var(--muted); font-size:1.05rem; max-width:34em}
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .fact{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .fact strong{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.3rem; line-height:1.2; margin-bottom:5px}
+  .fact span{color:var(--muted); font-size:.94rem; line-height:1.45; display:block}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .step .n{width:38px;height:38px;border-radius:50%;background:var(--water-soft);color:var(--water);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+  .step h3{font-size:1.12rem; margin-bottom:7px}
+  .step p{color:var(--muted); font-size:.97rem}
+
+  /* Quote form */
+  .quote{background:linear-gradient(160deg, var(--navy), var(--navy-2)); color:#fff}
+  .quote-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start}
+  .quote h2{font-size:clamp(1.8rem,3.6vw,2.5rem); font-weight:800; margin-bottom:14px}
+  .quote .lede{color:#c9dde8; max-width:30em}
+  .quote-call{margin-top:28px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:var(--radius); padding:20px}
+  .quote-call p{color:#c9dde8; font-size:.95rem; margin-bottom:6px}
+  .quote-call a{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.55rem; color:#fff; text-decoration:none; display:inline-block; padding:4px 0}
+  .quote-call a:hover{color:#f0a56b}
+  form{background:#fff; color:var(--navy); border-radius:22px; padding:28px; box-shadow:var(--shadow)}
+  form h3{font-size:1.3rem; margin-bottom:4px}
+  form .form-sub{color:#5b7484; font-size:.95rem; margin-bottom:20px}
+  .field{margin-bottom:16px}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  label{display:block; font-weight:600; font-size:.94rem; margin-bottom:7px}
+  input,select,textarea{
+    width:100%; border:1.5px solid #c9d9e2; border-radius:12px; background:#f7fbfd;
+    padding:12px 14px; color:var(--navy); font-size:1rem;
+  }
+  textarea{min-height:104px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,126,140,.35); border-color:var(--water)}
+  .field-error{color:#b3261e; font-size:.9rem; font-weight:600; margin-top:6px; display:none}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#b3261e}
+  .field.invalid .field-error{display:block}
+  form .btn{width:100%}
+  .form-demo-note{font-size:.88rem; color:#5b7484; margin-top:14px; text-align:center}
+  .form-success{display:none; background:#e7f4ec; border:1px solid #bfe0cc; color:#14532d; border-radius:14px; padding:18px; margin-top:18px}
+  .form-success.show{display:block}
+  .form-success strong{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:1.08rem; margin-bottom:5px}
+  .form-success a{font-weight:700}
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px}
+  .contact-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px}
+  .contact-card h3{font-size:1.05rem; color:var(--muted); font-family:"Public Sans",sans-serif; font-weight:600; margin-bottom:10px}
+  .contact-phone{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.7rem,4vw,2.3rem); text-decoration:none; display:inline-block; padding:2px 0}
+  .contact-phone:hover{color:var(--copper-dark)}
+  .contact-card address{font-style:normal; font-size:1.12rem; line-height:1.55}
+  .contact-card .sub{color:var(--muted); margin-top:8px; font-size:.97rem}
+
+  footer{background:var(--navy); color:#a9c4d4; padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .footer-grid{display:flex; flex-wrap:wrap; gap:18px 44px; align-items:flex-start; justify-content:space-between}
+  footer .f-brand{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:#fff; font-size:1.1rem; margin-bottom:6px}
+  footer a{color:#dcecf3; text-decoration:none; font-weight:600; display:inline-block; padding:6px 0}
+  footer a:hover{color:#fff}
+  .demo-label{margin-top:26px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); font-size:.88rem}
+
+  /* Sticky mobile call bar */
+  .call-bar{display:none}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:36px; padding-top:40px; padding-bottom:48px}
+    .why-grid,.quote-grid,.contact-grid{grid-template-columns:1fr; gap:32px}
+    .steps{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .nav-links a:not(.nav-call){display:none}
+    .service{grid-template-columns:44px 1fr; }
+    .service-link{grid-column:2; justify-self:start; margin-top:6px}
+    .field-row{grid-template-columns:1fr}
+    body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .call-bar{
+      display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:60;
+      background:color-mix(in srgb, var(--surface) 96%, transparent);
+      border-top:1px solid var(--line);
+      padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    }
+    .call-bar .btn{flex:1; min-height:52px; padding:12px 10px}
+    footer{padding-bottom:38px}
+  }
+  @media (max-width:640px){
+    .brand{font-size:1rem; white-space:nowrap}
+    .brand small{font-size:.72rem}
+    .nav{gap:8px}
+    .nav-links a{padding:10px 12px; font-size:.9rem; white-space:nowrap}
+  }
+  @media (max-width:480px){
+    .facts{grid-template-columns:1fr}
+    .hero-ctas .btn{flex:1 1 100%}
+    form{padding:22px 18px}
+    .diagram-card{padding:18px 14px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Cooper Plumbing, Houston">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c2.8 3.4 5 6.3 5 9.3a5 5 0 1 1-10 0c0-3 2.2-5.9 5-9.3z"/></svg>
+      </span>
+      <span>Cooper Plumbing<small>Houston, Texas</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#quote">Get a quote</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-call" href="tel:+18324419683">Call (832) 441-9683</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Family-owned in Houston since 2012</span>
+        <h1>Houston plumbing, done right — <span class="accent">repipes to sewer replacement.</span></h1>
+        <p class="lede">Repipes, sewer replacement, water heaters and residential plumbing from a family-owned Houston team — led by a Texas Master Plumber, license M-43394.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-copper" href="tel:+18324419683">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call (832) 441-9683
+          </a>
+          <a class="btn btn-ghost" href="#quote">Request a quote</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <strong><span class="stars" aria-hidden="true">★★★★★</span> 4.9</strong>
+            from around 540 Google reviews
+          </div>
+          <div class="trust-item">
+            <strong>Master Plumber</strong>
+            Texas license M-43394
+          </div>
+          <div class="trust-item">
+            <strong>Since 2012</strong>
+            family-owned and operated
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <h2>One team for the whole system</h2>
+        <p class="hint">Tap a service to see where it fits in your home.</p>
+        <svg class="diagram" id="diagram" viewBox="0 0 520 360" role="img" aria-label="Diagram of a house showing water heater, repiping, residential plumbing and the sewer line">
+          <!-- ground -->
+          <rect x="10" y="288" width="500" height="62" rx="10" fill="#e3edf2"/>
+          <line x1="10" y1="288" x2="510" y2="288" stroke="#b9cdd8" stroke-width="3"/>
+          <!-- house shell -->
+          <path d="M95 288 V150 L260 62 L425 150 V288" fill="#ffffff" stroke="#33566b" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M72 158 L260 52 L448 158" fill="none" stroke="#c75f24" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="95" y1="222" x2="425" y2="222" stroke="#d7e2e8" stroke-width="4"/>
+
+          <!-- residential: fixtures -->
+          <g class="part part-residential" stroke="#177e8c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M140 196 h44 M162 196 v14"/>
+            <path d="M140 210 h44 l-6 18 h-32 z" fill="#e0f0f2"/>
+            <path d="M330 178 v34 M316 196 h28"/>
+            <circle cx="330" cy="170" r="9" fill="#e0f0f2"/>
+            <path d="M372 196 h36 v14 a8 8 0 0 1-8 8 h-20 a8 8 0 0 1-8-8 z" fill="#e0f0f2"/>
+          </g>
+
+          <!-- repipes: pipe runs -->
+          <g class="part part-repipes" stroke="#c75f24" stroke-width="6" fill="none" stroke-linecap="round">
+            <path d="M162 228 V262 H330"/>
+            <path d="M330 262 V214"/>
+            <path d="M245 262 V150 H330"/>
+            <circle cx="162" cy="262" r="7" fill="#c75f24" stroke="none"/>
+            <circle cx="330" cy="262" r="7" fill="#c75f24" stroke="none"/>
+            <circle cx="245" cy="150" r="7" fill="#c75f24" stroke="none"/>
+          </g>
+
+          <!-- water heater -->
+          <g class="part part-heaters">
+            <rect x="196" y="118" width="52" height="92" rx="14" fill="#fbeadd" stroke="#c75f24" stroke-width="5"/>
+            <path d="M222 142 c6 7 9 11 9 16 a9 9 0 1 1-18 0 c0-5 3-9 9-16z" fill="#c75f24"/>
+            <line x1="208" y1="196" x2="236" y2="196" stroke="#c75f24" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- sewer -->
+          <g class="part part-sewer">
+            <path d="M260 288 V322 H452" fill="none" stroke="#33566b" stroke-width="13" stroke-linecap="round"/>
+            <path d="M260 288 V322 H452" fill="none" stroke="#7fa3b5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+            <circle cx="260" cy="322" r="11" fill="#33566b"/>
+          </g>
+        </svg>
+        <div class="chips" role="group" aria-label="Highlight a service in the diagram">
+          <button type="button" class="chip" data-service="repipes" aria-pressed="false">Repipes</button>
+          <button type="button" class="chip" data-service="sewer" aria-pressed="false">Sewer replacement</button>
+          <button type="button" class="chip" data-service="heaters" aria-pressed="false">Water heaters</button>
+          <button type="button" class="chip" data-service="residential" aria-pressed="false">Residential plumbing</button>
+        </div>
+        <p class="diagram-note" id="diagramNote">From the water heater to the sewer line at the street, Cooper Plumbing covers the systems your home depends on.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What we do</p>
+        <h2>Services for Houston homes</h2>
+        <p>Big replacement work and everyday repairs, handled by the same family-owned team. Pick a service and we will pre-fill your quote request.</p>
+      </div>
+      <div class="service-list">
+        <article class="service">
+          <div class="service-num" aria-hidden="true">01</div>
+          <div>
+            <h3>Repipes</h3>
+            <p>Full and partial home repiping when aging pipes start causing leaks, low pressure, or discolored water.</p>
+          </div>
+          <a class="service-link" href="#quote" data-pick="Repipes">Get a repipe quote <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service">
+          <div class="service-num" aria-hidden="true">02</div>
+          <div>
+            <h3>Sewer replacement</h3>
+            <p>Replacement of failing sewer lines, for homes dealing with backups and recurring blockages.</p>
+          </div>
+          <a class="service-link" href="#quote" data-pick="Sewer replacement">Get a sewer quote <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service">
+          <div class="service-num" aria-hidden="true">03</div>
+          <div>
+            <h3>Water heaters</h3>
+            <p>Water heater replacement and service, sized for your household's hot-water needs.</p>
+          </div>
+          <a class="service-link" href="#quote" data-pick="Water heaters">Get a heater quote <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service">
+          <div class="service-num" aria-hidden="true">04</div>
+          <div>
+            <h3>Residential plumbing</h3>
+            <p>Repairs and installations around the house — fixtures, faucets, toilets, leaks and the everyday problems that should not wait.</p>
+          </div>
+          <a class="service-link" href="#quote" data-pick="Residential plumbing">Request a repair <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="why" id="why">
+    <div class="wrap why-grid">
+      <div>
+        <p class="kicker">Why Cooper Plumbing</p>
+        <div class="rating-big">
+          <span class="num">4.9</span>
+          <span>
+            <span class="stars" aria-hidden="true">★★★★★</span><br>
+            <span style="color:var(--muted)">average across around 540 Google reviews</span>
+          </span>
+        </div>
+        <p class="lead">Cooper Plumbing holds a 4.9-star rating across around 540 Google reviews. It is a family-owned Houston business, operating since 2012 under Texas Master Plumber license M-43394.</p>
+        <div class="hero-ctas" style="margin:26px 0 0">
+          <a class="btn btn-navy" href="tel:+18324419683">Call (832) 441-9683</a>
+          <a class="btn" href="#quote" style="border-color:var(--line); background:var(--surface)">Request a quote</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <strong>Master Plumber M-43394</strong>
+          <span>The Texas Master Plumber license behind the Cooper Plumbing name.</span>
+        </div>
+        <div class="fact">
+          <strong>Family-owned since 2012</strong>
+          <span>A family-owned Houston plumbing business.</span>
+        </div>
+        <div class="fact">
+          <strong>4.9 stars, ~540 reviews</strong>
+          <span>A 4.9-star average from around 540 Google reviews.</span>
+        </div>
+        <div class="fact">
+          <strong>Big jobs, handled</strong>
+          <span>Repipes and sewer replacement sit alongside everyday residential plumbing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps to a clear quote</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n" aria-hidden="true">1</div>
+          <h3>Tell us what is happening</h3>
+          <p>Call, or use the quote form below to describe the problem and the service you need.</p>
+        </div>
+        <div class="step">
+          <div class="n" aria-hidden="true">2</div>
+          <h3>We confirm the details</h3>
+          <p>Share the details of the job so the quote can be based on the work involved.</p>
+        </div>
+        <div class="step">
+          <div class="n" aria-hidden="true">3</div>
+          <h3>Book a time that works</h3>
+          <p>Agree the scope of work and choose a time for the visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote" id="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <h2>Request a quote</h2>
+        <p class="lede">Tell us what you need and how to reach you, or call Cooper Plumbing to talk it through.</p>
+        <div class="quote-call">
+          <p>Call the team</p>
+          <a href="tel:+18324419683">(832) 441-9683</a>
+          <p style="margin:6px 0 0">10825 Barely Ln, Houston, TX 77070</p>
+        </div>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <h3>Quote request</h3>
+        <p class="form-sub">Takes about a minute. Fields marked * are required.</p>
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jordan Smith">
+            <p class="field-error">Please add your name.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(713) 555-0100">
+            <p class="field-error">Please add a phone number we can reach you on.</p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field" id="f-service">
+            <label for="service">Service needed *</label>
+            <select id="service" name="service">
+              <option value="">Choose a service…</option>
+              <option>Repipes</option>
+              <option>Sewer replacement</option>
+              <option>Water heaters</option>
+              <option>Residential plumbing</option>
+              <option>Not sure yet</option>
+            </select>
+            <p class="field-error">Please choose a service.</p>
+          </div>
+          <div class="field">
+            <label for="timing">How soon?</label>
+            <select id="timing" name="timing">
+              <option>As soon as possible</option>
+              <option>This week</option>
+              <option>Planning ahead</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="details">What is going on?</label>
+          <textarea id="details" name="details" placeholder="For example: water heater is leaking in the garage, house built in 1998…"></textarea>
+        </div>
+        <button class="btn btn-copper" type="submit">Request my quote</button>
+        <div class="form-success" id="formSuccess" role="status" aria-live="polite"></div>
+        <p class="form-demo-note">Demo form — this preview does not send or save your details.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Contact</p>
+        <h2>Reach Cooper Plumbing</h2>
+        <p>Cooper Plumbing is based at 10825 Barely Ln in Houston, TX 77070.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Call the team</h3>
+          <a class="contact-phone" href="tel:+18324419683">(832) 441-9683</a>
+          <p class="sub">Call to discuss a job or request a quote.</p>
+          <div class="hero-ctas" style="margin:20px 0 0">
+            <a class="btn btn-copper" href="tel:+18324419683">Call now</a>
+            <a class="btn" href="#quote" style="border-color:var(--line)">Request a quote online</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3>Visit or write</h3>
+          <address>
+            Cooper Plumbing<br>
+            10825 Barely Ln<br>
+            Houston, TX 77070
+          </address>
+          <p class="sub">Family-owned since 2012 · Texas Master Plumber M-43394</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="f-brand">Cooper Plumbing</p>
+        <p>10825 Barely Ln, Houston, TX 77070</p>
+        <a href="tel:+18324419683">(832) 441-9683</a>
+      </div>
+      <div>
+        <p class="f-brand" style="font-size:.98rem">Services</p>
+        <p>Repipes · Sewer replacement<br>Water heaters · Residential plumbing</p>
+      </div>
+      <div>
+        <p class="f-brand" style="font-size:.98rem">Credentials</p>
+        <p>Texas Master Plumber M-43394<br>Family-owned since 2012</p>
+      </div>
+    </div>
+    <p class="demo-label">Demo redesign preview — not the official site</p>
+  </div>
+</footer>
+
+<div class="call-bar" aria-label="Quick actions">
+  <a class="btn btn-copper" href="tel:+18324419683">Call (832) 441-9683</a>
+  <a class="btn btn-navy" href="#quote">Get a quote</a>
+</div>
+
+<script>
+(function(){
+  var notes = {
+    repipes: "Repipes: replacing aging supply lines throughout the home to stop leaks and restore pressure.",
+    sewer: "Sewer replacement: renewing the line from your home to the street so backups stop for good.",
+    heaters: "Water heaters: replacement and service sized for your household's hot-water needs.",
+    residential: "Residential plumbing: fixtures, faucets, toilets and everyday repairs around the house."
+  };
+  var diagram = document.getElementById('diagram');
+  var note = document.getElementById('diagramNote');
+  var defaultNote = note.textContent;
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var serviceSelect = document.getElementById('service');
+  var chipToOption = { repipes:'Repipes', sewer:'Sewer replacement', heaters:'Water heaters', residential:'Residential plumbing' };
+
+  function setActive(key){
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.service === key ? 'true' : 'false'); });
+    if(key){
+      diagram.setAttribute('data-active', key);
+      note.textContent = notes[key];
+    } else {
+      diagram.removeAttribute('data-active');
+      note.textContent = defaultNote;
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var key = chip.dataset.service;
+      var isOn = chip.getAttribute('aria-pressed') === 'true';
+      setActive(isOn ? null : key);
+      if(!isOn && chipToOption[key]) serviceSelect.value = chipToOption[key];
+    });
+  });
+
+  document.querySelectorAll('[data-pick]').forEach(function(link){
+    link.addEventListener('click', function(){
+      serviceSelect.value = link.getAttribute('data-pick');
+    });
+  });
+
+  var form = document.getElementById('quoteForm');
+  var success = document.getElementById('formSuccess');
+  function validateField(id, ok){
+    document.getElementById(id).classList.toggle('invalid', !ok);
+    return ok;
+  }
+  ['name','phone','service'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ document.getElementById('f-' + id).classList.remove('invalid'); });
+    el.addEventListener('change', function(){ document.getElementById('f-' + id).classList.remove('invalid'); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var service = serviceSelect.value;
+    var ok = true;
+    ok = validateField('f-name', name.length > 0) && ok;
+    ok = validateField('f-phone', phone.replace(/\D/g,'').length >= 7) && ok;
+    ok = validateField('f-service', service.length > 0) && ok;
+    if(!ok){
+      success.className = 'form-success';
+      success.innerHTML = '';
+      var firstInvalid = form.querySelector('.field.invalid input, .field.invalid select');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+    var firstName = name.split(/\s+/)[0];
+    success.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = 'Thanks, ' + firstName + ' — here is what happens next.';
+    var p = document.createElement('p');
+    p.textContent = 'This is a demo preview, so your request was not sent or saved. On the live site, your ' + service.toLowerCase() + ' request would be sent to Cooper Plumbing with your number, ' + phone + '. To reach them right now, call ';
+    var a = document.createElement('a');
+    a.href = 'tel:+18324419683';
+    a.textContent = '(832) 441-9683';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode('.'));
+    success.appendChild(strong);
+    success.appendChild(p);
+    success.className = 'form-success show';
+    success.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+})();
+</script>
+</body>
+</html>
